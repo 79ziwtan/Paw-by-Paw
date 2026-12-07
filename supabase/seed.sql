@@ -189,3 +189,63 @@ cross join generate_series(0, 3) slot
 where d % 7 <> 6                                   -- no Sundays
   and (d % 7 <> 5 or slot < 2)                     -- Saturdays: 2 lessons
   and (d % 2 = 0 or slot < 3);                     -- odd days: 3 lessons
+
+-- The earlier mock schedule (the old src/features/calendar/mock.ts) as real appointments, for the
+-- three weeks before this one, so Month view and dog histories have something in them. Same
+-- pattern as the mockup: lessons at 8:30 / 9:45 / 11:00 / 1:00 / 2:15 / 3:30 / 4:45, 3-5 a weekday,
+-- 3 on weekends, dogs and places rotating. Each one gets a short session log, so they show as
+-- Logged (only appointments from this week can be "Needs log"). Activity triggers are paused so
+-- the Activity feed isn't flooded with seed rows.
+alter table appointments disable trigger appointments_activity;
+alter table sessions disable trigger sessions_activity;
+
+with dogs as (
+  select id, (row_number() over (order by id) - 1)::int as idx, (count(*) over ())::int as total
+  from dogs where archived_at is null
+),
+days as (
+  select d::date as day, (d::date - date '1970-01-01') as n, extract(dow from d)::int as dow
+  from generate_series(date_trunc('week', current_date)::date - 21, date_trunc('week', current_date)::date - 1, interval '1 day') d
+),
+slots as (
+  select day, n, i
+  from days cross join generate_series(0, 4) i
+  where i < least((select max(total) from dogs), case when dow in (0, 6) then 3 else 3 + n % 3 end)
+),
+appts as (
+  insert into appointments (dog_id, trainer_id, starts_at, duration_minutes, location, notes, created_by)
+  select
+    dogs.id,
+    case when (n + i) % 2 = 0 then '22222222-2222-2222-2222-222222222222' else '11111111-1111-1111-1111-111111111111' end::uuid,
+    (day + (array['08:30', '09:45', '11:00', '13:00', '14:15', '15:30', '16:45'])[((n % 2 + i) % 7) + 1]::time) at time zone 'America/New_York',
+    (array[60, 60, 45, 45])[((n + i * 3) % 4) + 1],
+    (array['Client home', 'Main facility', 'Piedmont Park', 'Client home'])[((n + i) % 4) + 1],
+    (array['Private lesson', 'Private lesson', 'Board & train check-in', 'Follow-up'])[((n + i * 3) % 4) + 1],
+    '11111111-1111-1111-1111-111111111111'
+  from slots join dogs on dogs.idx = (n + i) % dogs.total
+  returning id, dog_id, trainer_id, starts_at, duration_minutes
+),
+logged as (
+  insert into sessions (dog_id, staff_id, occurred_at, takes_food, internal_notes, external_notes, next_step, appointment_id)
+  select
+    a.dog_id, a.trainer_id, a.starts_at + make_interval(mins => a.duration_minutes),
+    (extract(day from a.starts_at)::int % 5) <> 0,
+    '',
+    (array['Good focus today, even with distractions nearby.', 'Short session; ended on a win.', 'Steady progress. Keep practicing at home.', 'Worked on calm check-ins at the door.'])[(extract(day from a.starts_at)::int % 4) + 1],
+    (array['Add distance', 'Repeat at this level', 'Add distraction', 'Owner practice at home'])[(extract(hour from a.starts_at)::int % 4) + 1],
+    a.id
+  from appts a
+  returning id, occurred_at
+)
+insert into session_behaviors (session_id, tag_id, measures)
+select l.id, t.id,
+  jsonb_build_object(
+    'duration', jsonb_build_object('value', (array[30, 45, 60, 2])[(extract(day from l.occurred_at)::int % 4) + 1], 'unit', case when extract(day from l.occurred_at)::int % 4 = 3 then 'min' else 'sec' end),
+    'distance', jsonb_build_object('value', (array[6, 10, 20, 30])[(extract(hour from l.occurred_at)::int % 4) + 1], 'unit', 'ft'),
+    'distraction', jsonb_build_object('value', (extract(day from l.occurred_at)::int % 4) + 1, 'unit', 'level'))
+from logged l
+join behavior_tags t on t.org_id is null
+ and t.label = (array['Focus', 'Pulling', 'Recall', 'Greetings', 'Sit/Stay'])[(extract(day from l.occurred_at)::int % 5) + 1];
+
+alter table appointments enable trigger appointments_activity;
+alter table sessions enable trigger sessions_activity;

@@ -143,23 +143,24 @@ export function CalendarPage() {
 
   return (
     <section className="flex flex-col gap-4">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
+      {/* Phone: title and "+ New" share one row; the coming-soon Google pill only shows on large screens. */}
+      <header className="flex items-end justify-between gap-3">
+        <div className="min-w-0">
           <Eyebrow className="text-gold-600">Hi {staff?.display_name.split(' ')[0] ?? ''}</Eyebrow>
-          <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{shown?.title ?? 'Calendar'}</h1>
+          <h1 className="mt-1 truncate text-2xl font-bold sm:text-3xl lg:text-4xl">{shown?.title ?? 'Calendar'}</h1>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             disabled
             title="Google Calendar sync is coming soon"
-            className="inline-flex min-h-10 cursor-not-allowed items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold text-neutral-500 ring-1 ring-neutral-200"
+            className="hidden min-h-10 cursor-not-allowed items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold text-neutral-500 ring-1 ring-neutral-200 lg:inline-flex"
           >
             <span className="size-2 rounded-full bg-neutral-300" /> Google Calendar
             <span className="rounded-full bg-gold-100 px-1.5 py-px text-[10px] font-bold tracking-wide text-gold-800 uppercase">Coming soon</span>
           </button>
-          <Link to={`/appointments/new?date=${view === 'day' && shown ? toDateParam(shown.start) : today}`} className={`${primaryLinkClass} min-h-10 text-sm`}>
-            + New appointment
+          <Link to={`/appointments/new?date=${view === 'day' && shown ? toDateParam(shown.start) : today}`} className={`${primaryLinkClass} min-h-10 px-4 text-sm`}>
+            <span>+ New<span className="hidden sm:inline"> appointment</span></span>
           </Link>
         </div>
       </header>
@@ -206,7 +207,7 @@ export function CalendarPage() {
           initialDate={initial.date}
           headerToolbar={false}
           firstDay={1}
-          height="auto"
+          height="100%"
           events={events}
           eventContent={(arg) => <EventContent arg={arg} narrow={narrow} />}
           dayHeaderContent={(arg) => <DayHeader arg={arg} narrow={narrow} />}
@@ -230,7 +231,7 @@ export function CalendarPage() {
             dayGridMonth: {
               dayHeaderFormat: { weekday: narrow ? 'narrow' : 'short' },
               eventDisplay: 'list-item',
-              dayMaxEvents: narrow ? 2 : 4,
+              dayMaxEvents: true, // as many as fit the cell, then "+N more"
               moreLinkClick: 'popover',
               eventTimeFormat: { hour: 'numeric', minute: '2-digit', omitZeroMinute: true, meridiem: 'narrow' },
             },

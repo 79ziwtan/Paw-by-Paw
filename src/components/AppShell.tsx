@@ -20,7 +20,7 @@ export function AppShell() {
   const wide = useMatch(HOME) !== null
 
   return (
-    <div className={`mx-auto flex min-h-dvh w-full flex-col ${wide ? 'max-w-[1800px] sm:px-4' : 'max-w-3xl'}`}>
+    <div className={`mx-auto flex min-h-dvh w-full flex-col ${wide ? 'max-w-[1240px] sm:px-4' : 'max-w-3xl'}`}>
       <header className="sticky top-0 z-20 border-b border-neutral-200 bg-neutral-50/90 backdrop-blur">
         <div className="flex h-15 items-center justify-between px-4">
           <Link to={HOME} className="flex items-center gap-2.5">
