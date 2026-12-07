@@ -15,7 +15,7 @@ export function UnsentSessions() {
 
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="flex items-center gap-2 font-semibold">
+      <h2 className="flex items-center gap-2 text-xl font-bold">
         Not sent yet
         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">{data.length}</span>
       </h2>
@@ -52,7 +52,7 @@ function UnsentCard({ session: s }: { session: UnsentSession }) {
 
       {s.homework.length > 0 && (
         <div className="text-sm">
-          <div className="text-xs font-medium tracking-wide text-neutral-500 uppercase">Homework ({s.homework.length})</div>
+          <div className="text-xs font-medium text-neutral-500">Homework ({s.homework.length})</div>
           <ul>
             {s.homework.map((t) => (
               <li key={t.id} className={t.completed_at ? 'text-neutral-500 line-through' : ''}>

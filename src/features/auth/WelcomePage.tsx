@@ -24,7 +24,7 @@ export function WelcomePage() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 p-4">
-      <h1 className="text-2xl font-semibold">Welcome{staff ? `, ${staff.display_name.split(' ')[0]}` : ''}</h1>
+      <h1 className="font-sans text-2xl font-bold">Welcome{staff ? `, ${staff.display_name.split(' ')[0]}` : ''}</h1>
       <p className="text-neutral-600">Choose a password so you can sign in next time.</p>
       <form onSubmit={submit} className="flex flex-col gap-4">
         <Field label="New password">

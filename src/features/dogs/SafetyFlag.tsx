@@ -16,7 +16,7 @@ export function SafetyFlag({ flag: f, readOnly = false }: { flag: Tables<'flags'
           <FlagIcon className="size-4" />
         </span>
         <div className="min-w-0 flex-1 text-sm">
-          <div className="text-[11px] font-bold tracking-[0.1em] text-flag uppercase">Safety · {f.severity}</div>
+          <div className="text-xs font-bold text-flag">Safety · {f.severity[0].toUpperCase() + f.severity.slice(1)}</div>
           <p className="font-medium text-neutral-900">{f.note}</p>
         </div>
         {!readOnly && !open && (

@@ -143,13 +143,13 @@ export function CalendarPage() {
 
   return (
     <section className="flex flex-col gap-4">
-      {/* Phone: title and "+ New" share one row; the coming-soon Google pill only shows on large screens. */}
+      {/* Phone: the title gets the full width ("+ New" moves to the toolbar); the coming-soon Google pill only shows on large screens. */}
       <header className="flex items-end justify-between gap-3">
         <div className="min-w-0">
           <Eyebrow className="text-gold-600">Hi {staff?.display_name.split(' ')[0] ?? ''}</Eyebrow>
-          <h1 className="mt-1 truncate text-2xl font-bold sm:text-3xl lg:text-4xl">{shown?.title ?? 'Calendar'}</h1>
+          <h1 className="title-slim mt-1 text-2xl leading-tight font-bold text-balance sm:text-3xl lg:text-4xl">{shown?.title ?? 'Calendar'}</h1>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="hidden shrink-0 items-center gap-2 sm:flex">
           <button
             type="button"
             disabled
@@ -157,7 +157,7 @@ export function CalendarPage() {
             className="hidden min-h-10 cursor-not-allowed items-center gap-2 rounded-full bg-white px-3 text-xs font-semibold text-neutral-500 ring-1 ring-neutral-200 lg:inline-flex"
           >
             <span className="size-2 rounded-full bg-neutral-300" /> Google Calendar
-            <span className="rounded-full bg-gold-100 px-1.5 py-px text-[10px] font-bold tracking-wide text-gold-800 uppercase">Coming soon</span>
+            <span className="rounded-full bg-gold-100 px-1.5 py-px text-[11px] font-bold text-gold-800">Coming soon</span>
           </button>
           <Link to={`/appointments/new?date=${view === 'day' && shown ? toDateParam(shown.start) : today}`} className={`${primaryLinkClass} min-h-10 px-4 text-sm`}>
             <span>+ New<span className="hidden sm:inline"> appointment</span></span>
@@ -182,6 +182,10 @@ export function CalendarPage() {
             <ChevronRight className="size-5" />
           </button>
         </div>
+        {/* Phone only: "+ New" sits here so the title above can use the full width. */}
+        <Link to={`/appointments/new?date=${view === 'day' && shown ? toDateParam(shown.start) : today}`} className={`${primaryLinkClass} min-h-9 px-4 text-sm sm:hidden`}>
+          + New
+        </Link>
         <div className="flex flex-wrap items-center gap-2">
           <Segmented label="Whose appointments" value={who} options={[['mine', 'Mine'], ['all', 'All']]} onChange={(v) => setUrl({ view: v })} />
           <Segmented
@@ -206,6 +210,11 @@ export function CalendarPage() {
           initialView={FC_VIEW[initial.view]}
           initialDate={initial.date}
           headerToolbar={false}
+          // Page title: full month ("December 7–13, 2026"). Narrow no-break spaces around the dash pull
+          // the day numbers closer; word joiners (U+2060) stop a phone-width title wrapping at the dash,
+          // since browsers otherwise allow a break right after a dash.
+          titleFormat={{ year: 'numeric', month: 'long', day: 'numeric' }}
+          titleRangeSeparator={'\u202f\u2060–\u2060\u202f'}
           firstDay={1}
           height="100%"
           events={events}
@@ -229,6 +238,7 @@ export function CalendarPage() {
           slotLabelFormat={{ hour: 'numeric', meridiem: 'short' }}
           views={{
             dayGridMonth: {
+              titleFormat: { year: 'numeric', month: 'long' }, // "December 2026", not a 1–31 range
               dayHeaderFormat: { weekday: narrow ? 'narrow' : 'short' },
               eventDisplay: 'list-item',
               dayMaxEvents: true, // as many as fit the cell, then "+N more"
@@ -252,7 +262,7 @@ export function CalendarPage() {
 
       {isTodayShown && (
         <details className="group rounded-2xl border border-neutral-200 bg-white p-4">
-          <summary className="flex cursor-pointer list-none items-center justify-between font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-bold [&::-webkit-details-marker]:hidden">
             Logged today
             <ChevronRight className="size-5 text-neutral-400 transition-transform group-open:rotate-90" />
           </summary>

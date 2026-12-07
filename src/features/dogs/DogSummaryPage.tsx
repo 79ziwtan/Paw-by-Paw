@@ -72,7 +72,7 @@ export function DogSummaryPage() {
         <div className="flex items-start gap-3.5">
           <DogPhoto name={dog.name} photoPath={dog.photo_path} size="lg" />
           <div className="min-w-0 flex-1">
-            <h1 className="text-3xl leading-tight font-bold">{dog.name}</h1>
+            <h1 className="font-sans text-3xl leading-tight font-bold">{dog.name}</h1>
             <p className="text-sm text-neutral-500">{[dog.breed, formatAge(dog.birth_date)].filter(Boolean).join(' · ')}</p>
           </div>
         </div>
@@ -105,11 +105,11 @@ export function DogSummaryPage() {
       {nextStep && (
         <div className="rounded-2xl border border-gold-200 bg-gold-100 px-4 py-3">
           <Eyebrow className="text-gold-800">Pick up from last time</Eyebrow>
-          <div className="mt-0.5 font-display text-lg font-bold">{nextStep}</div>
+          <div className="mt-0.5 text-lg font-bold">{nextStep}</div>
         </div>
       )}
 
-      <h2 className="mt-2 font-display text-xl font-bold">Last 2 sessions</h2>
+      <h2 className="mt-2 text-xl font-bold">Last 2 sessions</h2>
       {last.length === 0 && <Card className="text-center text-sm text-neutral-500">First session! Nothing logged yet.</Card>}
       {last.map((s) => <LastSessionCard key={s.id} session={s} />)}
 

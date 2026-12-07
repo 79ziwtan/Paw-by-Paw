@@ -15,7 +15,7 @@ export function RequireStaff({ children, roles }: { children: ReactNode; roles?:
   if (staff.deactivated_at) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-4 p-4 text-center">
-        <h1 className="text-xl font-semibold">Your access has been removed</h1>
+        <h1 className="font-sans text-xl font-bold">Your access has been removed</h1>
         <p className="text-neutral-600">Ask the business owner if you think this is a mistake.</p>
         <Button variant="secondary" onClick={() => supabase.auth.signOut()}>Sign out</Button>
       </main>

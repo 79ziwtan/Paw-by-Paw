@@ -42,7 +42,7 @@ export function HouseholdPage() {
     <section className="flex flex-col gap-4">
       <header>
         <BackLink fallback="/dogs" fallbackLabel="Dogs" />
-        <h1 className="text-xl font-semibold">Household</h1>
+        <h1 className="font-sans text-xl font-bold">Household</h1>
       </header>
 
       <HouseholdDetailsCard household={h} packageLine={pkg ? `${pkg.name}: ${pkg.sessions_used} of ${pkg.sessions_total} used` : 'No package'} />

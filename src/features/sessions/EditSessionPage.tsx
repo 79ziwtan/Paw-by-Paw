@@ -76,7 +76,7 @@ function EditForm({ session: s, dogId, dogName }: { session: NonNullable<ReturnT
     <form onSubmit={submit} className="flex flex-col gap-5 pb-20">
       <header>
         <BackLink fallback={`/dogs/${dogId}`} fallbackLabel={dogName} />
-        <h1 className="text-xl font-semibold">Edit session: {dogName}</h1>
+        <h1 className="font-sans text-xl font-bold">Edit session: {dogName}</h1>
         <label className="mt-1 flex items-center gap-2 text-sm text-neutral-500">
           When
           <input type="datetime-local" className="rounded border border-neutral-300 px-1" required value={when} onChange={(e) => setWhen(e.target.value)} />

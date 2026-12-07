@@ -230,8 +230,9 @@ logged as (
   select
     a.dog_id, a.trainer_id, a.starts_at + make_interval(mins => a.duration_minutes),
     (extract(day from a.starts_at)::int % 5) <> 0,
-    '',
+    -- Team-only note, so these old sessions don't all show up as "Not sent yet" on Updates.
     (array['Good focus today, even with distractions nearby.', 'Short session; ended on a win.', 'Steady progress. Keep practicing at home.', 'Worked on calm check-ins at the door.'])[(extract(day from a.starts_at)::int % 4) + 1],
+    '',
     (array['Add distance', 'Repeat at this level', 'Add distraction', 'Owner practice at home'])[(extract(hour from a.starts_at)::int % 4) + 1],
     a.id
   from appts a

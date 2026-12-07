@@ -109,7 +109,7 @@ function LocationPeople({ locationId }: { locationId: string }) {
   return (
     <div className="mt-3 flex flex-col gap-4 border-t border-neutral-100 pt-3 text-sm">
       <div>
-        <h3 className="mb-1.5 font-semibold">Team ({members.filter((m) => !m.deactivated_at).length})</h3>
+        <h3 className="mb-1.5 text-lg font-bold">Team ({members.filter((m) => !m.deactivated_at).length})</h3>
         {team.isPending && <WaffleLoader size={40} className="self-center py-6" />}
         {team.error && <p className="text-flag">{team.error.message}</p>}
         {team.data && members.length === 0 && <p className="text-neutral-500">Nobody has access yet. Give access in Team.</p>}
@@ -131,7 +131,7 @@ function LocationPeople({ locationId }: { locationId: string }) {
       </div>
 
       <div>
-        <h3 className="mb-1.5 font-semibold">Clients ({clients.data?.length ?? '…'})</h3>
+        <h3 className="mb-1.5 text-lg font-bold">Clients ({clients.data?.length ?? '…'})</h3>
         {clients.error && <p className="text-flag">{clients.error.message}</p>}
         {clients.data?.length === 0 && <p className="text-neutral-500">No clients at this location.</p>}
         <ul className="flex flex-col gap-1">

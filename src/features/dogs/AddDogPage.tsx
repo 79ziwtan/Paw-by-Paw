@@ -59,7 +59,7 @@ export function AddDogPage() {
     <section className="flex flex-col gap-4">
       <header>
         <BackLink fallback={`/households/${householdId}`} fallbackLabel={household.owner_name} />
-        <h1 className="text-xl font-semibold">Add Dog</h1>
+        <h1 className="font-sans text-xl font-bold">Add Dog</h1>
         {existing.length > 0 && (
           <p className="text-sm text-neutral-500">Already in this household: {existing.map((d) => d.name).join(', ')}</p>
         )}

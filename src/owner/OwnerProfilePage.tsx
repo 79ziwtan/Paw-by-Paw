@@ -49,7 +49,7 @@ export function OwnerProfilePage() {
   if (!data || data.status !== 'ok') {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-3 p-4 text-center">
-        <h1 className="text-2xl font-bold">{data?.status === 'expired' ? 'This link has expired.' : 'Link not found.'}</h1>
+        <h1 className="font-sans text-2xl font-bold">{data?.status === 'expired' ? 'This link has expired.' : 'Link not found.'}</h1>
         <p className="text-neutral-600">For privacy, these links only last 14 days. Ask your trainer for a new one.</p>
       </main>
     )
@@ -76,7 +76,7 @@ export function OwnerProfilePage() {
           <DogSection dog={focus} isDone={isDone} tick={tick} />
           {others.length > 0 && (
             <div className="flex flex-col gap-2">
-              <h2 className="font-display text-lg font-bold">Your other {others.length === 1 ? 'dog' : 'dogs'}</h2>
+              <h2 className="text-lg font-bold">Your other {others.length === 1 ? 'dog' : 'dogs'}</h2>
               {others.map((d) => (
                 <details key={d.id} className="group rounded-2xl border border-neutral-200 bg-white">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-2 px-4 [&::-webkit-details-marker]:hidden">
@@ -121,13 +121,13 @@ function DogSection({ dog: d, isDone, tick, bare = false }: {
       {!bare && (
         <div className="flex items-center gap-3">
           <DogAvatar name={d.name} />
-          <h2 className="font-display text-2xl font-bold">{d.name}</h2>
+          <h2 className="text-2xl font-bold">{d.name}</h2>
         </div>
       )}
 
       {d.stages.length > 0 && (
         <div className="flex flex-col gap-2">
-          <div className="text-[11px] font-bold tracking-[0.1em] text-neutral-500 uppercase">
+          <div className="text-xs font-bold text-neutral-500">
             Plan · {d.stages.find((s) => s.status === 'in_progress')?.name ?? `${d.stages.filter((s) => s.status === 'complete').length} of ${d.stages.length} done`}
           </div>
           <StageBars stages={d.stages} />
@@ -138,7 +138,7 @@ function DogSection({ dog: d, isDone, tick, bare = false }: {
       )}
 
       <div>
-        <h3 className="mb-1.5 font-display text-lg font-bold">Last lesson</h3>
+        <h3 className="mb-1.5 text-lg font-bold">Last lesson</h3>
         {last ? (
           <div className="rounded-2xl bg-neutral-50 p-3.5">
             <p className="text-xs font-semibold text-neutral-500">{day(last.occurred_at)}{last.trainer && ` · with ${last.trainer}`}</p>
@@ -150,7 +150,7 @@ function DogSection({ dog: d, isDone, tick, bare = false }: {
       </div>
 
       <div>
-        <h3 className="mb-2 font-display text-lg font-bold">Homework {d.pending.length > 0 && <span className="font-sans text-sm font-normal text-neutral-500">· {d.pending.length} to do</span>}</h3>
+        <h3 className="mb-2 text-lg font-bold">Homework {d.pending.length > 0 && <span className="font-sans text-sm font-normal text-neutral-500">· {d.pending.length} to do</span>}</h3>
         {d.pending.length === 0 ? (
           <p className="text-sm text-neutral-500">All caught up.</p>
         ) : (
@@ -160,7 +160,7 @@ function DogSection({ dog: d, isDone, tick, bare = false }: {
                 <label className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border px-3.5 transition-colors ${isDone(t.id, false) ? 'border-gold-200 bg-gold-50' : 'border-neutral-200 bg-white'}`}>
                   <input
                     type="checkbox"
-                    className="size-6 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-neutral-300 bg-white bg-center bg-no-repeat checked:border-gold-500 checked:bg-gold-400 checked:bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%231f1a14%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m6%2012.5%204%204L18%208%22/%3E%3C/svg%3E')]"
+                    className="size-6 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-neutral-300 bg-white bg-center bg-no-repeat checked:border-gold-500 checked:bg-gold-400 checked:bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%234a3219%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22m6%2012.5%204%204L18%208%22/%3E%3C/svg%3E')]"
                     checked={isDone(t.id, false)}
                     onChange={(e) => tick(t.id, e.target.checked)}
                   />

@@ -35,7 +35,7 @@ export function NewHouseholdPage() {
     <section className="flex flex-col gap-4">
       <header>
         <BackLink fallback="/dogs" fallbackLabel="Dogs" />
-        <h1 className="text-xl font-semibold">Create Household</h1>
+        <h1 className="font-sans text-xl font-bold">Create Household</h1>
         <p className="text-sm text-neutral-500">Start with the person who will receive training updates.</p>
       </header>
       <form onSubmit={submit} className="flex flex-col gap-4">

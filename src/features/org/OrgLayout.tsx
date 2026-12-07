@@ -28,10 +28,10 @@ export function OrgLayout() {
   const { data: org } = useOrganization()
   const visible = useSections()
   return (
-    <section className="flex flex-col gap-4">
+    <section className="text-roomy flex flex-col gap-5">
       <header>
-        <p className="text-sm text-neutral-500">Organization</p>
-        <h1 className="text-xl font-semibold">{org?.name ?? '…'}</h1>
+        <p className="text-sm font-bold text-gold-600">Organization</p>
+        <h1 className="mt-1 text-4xl font-bold">{org?.name ?? '…'}</h1>
       </header>
       <nav className="-mx-4 overflow-x-auto px-4">
         <ul className="flex gap-2">

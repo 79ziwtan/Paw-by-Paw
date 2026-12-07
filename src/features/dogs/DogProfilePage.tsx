@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { BackLink } from '../../components/BackLink'
 import { LoadMore } from '../../components/LoadMore'
-import { Card, PageLoader, PaymentDot, primaryLinkClass } from '../../components/ui'
+import { Card, CheckIcon, Eyebrow, PageLoader, PaymentDot, primaryLinkClass, secondaryLinkClass, StageBars } from '../../components/ui'
 import { formatAge } from '../../lib/format'
 import { useDogSessions, usePlanStages } from '../sessions/api'
 import { SessionCard } from '../sessions/SessionCard'
@@ -38,7 +38,7 @@ export function DogProfilePage() {
             {!dog.archived_at && <PhotoControls dogId={dogId} photoPath={dog.photo_path} />}
           </div>
           <div className="min-w-0 pt-2">
-            <h1 className="text-2xl font-semibold">{dog.name}</h1>
+            <h1 className="font-sans text-2xl font-bold">{dog.name}</h1>
             <p className="text-sm text-neutral-500">
               {[dog.breed, formatAge(dog.birth_date)].filter(Boolean).join(' · ')} · Owner:{' '}
               <Link to={`/households/${dog.household_id}`} className="underline">{dog.owner_name}</Link>
@@ -148,39 +148,62 @@ function SessionList({ dogId }: { dogId: string }) {
   )
 }
 
-const statusStyle = {
-  complete: 'bg-neutral-300 text-neutral-800',
-  in_progress: 'bg-gold-400 text-neutral-900',
-  not_started: 'bg-neutral-100 text-neutral-500',
-} as const
-const statusText = { complete: 'Complete', in_progress: 'In progress', not_started: 'Not started' } as const
+const statusText = { complete: 'Complete', in_progress: 'In progress', not_started: 'Up next' } as const
 
+/**
+ * Plan tab: the same look as the plan on the dog's summary card (eyebrow, "Stage x of y",
+ * gold stage bars), then each stage as a step whose marker matches its bar.
+ */
 function PlanSummary({ dogId }: { dogId: string }) {
-  const { data: stages, isPending } = usePlanStages(dogId)
+  const { data: stages = [], isPending } = usePlanStages(dogId)
   if (isPending) return <PageLoader label="Loading plan" />
-  const done = stages?.filter((s) => s.status === 'complete').length ?? 0
+
+  const idx = stages.findIndex((s) => s.status === 'in_progress')
+  const done = stages.filter((s) => s.status === 'complete').length
 
   return (
     <div className="flex flex-col gap-3">
-      {stages?.length ? (
-        <>
-          <p className="text-sm text-neutral-500">{done} of {stages.length} stages complete</p>
-          <ol className="flex flex-col gap-2">
-            {stages.map((s) => (
-              <li key={s.id}>
-                <Card className="flex items-center justify-between p-3">
-                  <span className="font-medium">{s.name}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-xs ${statusStyle[s.status]}`}>{statusText[s.status]}</span>
-                </Card>
-              </li>
-            ))}
+      {stages.length ? (
+        <Card className="flex flex-col gap-4 rounded-3xl p-5">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <Eyebrow>Plan · {idx >= 0 ? stages[idx].name : done === stages.length ? 'All stages complete' : 'Not started yet'}</Eyebrow>
+              <span className="shrink-0 text-xs text-neutral-500">
+                {idx >= 0 ? `Stage ${idx + 1} of ${stages.length}` : `${done} of ${stages.length} done`}
+              </span>
+            </div>
+            <StageBars stages={stages} />
+          </div>
+
+          <ol className="flex flex-col gap-1.5" aria-label="Stages">
+            {stages.map((s, i) => {
+              const now = s.status === 'in_progress'
+              return (
+                <li
+                  key={s.id}
+                  aria-current={now ? 'step' : undefined}
+                  className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 ${now ? 'bg-gold-50 ring-1 ring-gold-200' : ''}`}
+                >
+                  <span
+                    aria-hidden
+                    className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                      s.status === 'complete' ? 'bg-gold-400 text-neutral-900' : now ? 'stage-now ring-2 ring-gold-400' : 'bg-neutral-100 text-neutral-500'
+                    }`}
+                  >
+                    {s.status === 'complete' ? <CheckIcon className="size-4" /> : now ? null : i + 1}
+                  </span>
+                  <span className={`min-w-0 flex-1 ${now ? 'font-bold' : s.status === 'complete' ? 'text-neutral-600' : 'text-neutral-800'}`}>{s.name}</span>
+                  <span className={`shrink-0 text-xs font-semibold ${now ? 'text-gold-700' : 'text-neutral-500'}`}>{statusText[s.status]}</span>
+                </li>
+              )
+            })}
           </ol>
-        </>
+        </Card>
       ) : (
-        <p className="text-sm text-neutral-500">No plan yet.</p>
+        <Card className="text-center text-sm text-neutral-500">No plan yet.</Card>
       )}
-      <Link to="plan" className="rounded-md border border-neutral-300 bg-white py-3 text-center font-medium">
-        {stages?.length ? 'Edit plan' : 'Build plan'}
+      <Link to="plan" className={`${secondaryLinkClass} text-sm`}>
+        {stages.length ? 'Edit plan' : 'Build plan'}
       </Link>
     </div>
   )

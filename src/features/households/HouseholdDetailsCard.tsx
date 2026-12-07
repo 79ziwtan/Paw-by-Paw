@@ -46,7 +46,7 @@ export function HouseholdDetailsCard({ household: h, packageLine }: { household:
       </div>
       {h.internal_notes && (
         <div className="rounded-md bg-neutral-100 p-2 text-sm">
-          <div className="text-xs font-medium tracking-wide text-neutral-500 uppercase">Internal</div>
+          <div className="text-xs font-medium text-neutral-500">Internal</div>
           <p className="whitespace-pre-wrap">{h.internal_notes}</p>
         </div>
       )}

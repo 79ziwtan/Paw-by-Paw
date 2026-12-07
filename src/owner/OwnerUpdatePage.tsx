@@ -55,7 +55,7 @@ export function OwnerUpdatePage() {
   if (!data || data.status !== 'ok') {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 p-4 text-center">
-        <h1 className="text-xl font-semibold">This link has expired.</h1>
+        <h1 className="font-sans text-xl font-bold">This link has expired.</h1>
         <p className="text-neutral-600">For privacy, owner update links are available for a limited time.</p>
         {data?.status === 'expired' &&
           (requestLink.isSuccess ? (
@@ -72,7 +72,7 @@ export function OwnerUpdatePage() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 p-4">
       <header>
-        <h1 className="text-2xl font-semibold">{data.dog_name}'s update</h1>
+        <h1 className="font-sans text-2xl font-bold">{data.dog_name}'s update</h1>
         <p className="text-sm text-neutral-500">
           From {data.trainer_name ?? 'your trainer'}
           {data.sent_at && ` · ${new Date(data.sent_at).toLocaleDateString()}`}

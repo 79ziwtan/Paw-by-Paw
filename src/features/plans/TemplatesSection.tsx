@@ -15,7 +15,7 @@ export function TemplatesSection() {
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <h2 className="font-semibold">Plan templates</h2>
+        <h2 className="text-xl font-bold">Plan templates</h2>
         <p className="text-sm text-neutral-500">
           Reusable plans, e.g. Foundations 1 → Foundations 2 → Freedom 1. Applying one copies its stages into a dog's plan; changing a template later doesn't change dogs already using it.
         </p>

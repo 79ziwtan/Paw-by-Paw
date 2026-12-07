@@ -112,13 +112,13 @@ export function SessionCard({ session: s, showDog = false, hideHomework = false 
 
       {s.external_notes && (
         <div className="text-sm">
-          <div className="text-xs font-medium tracking-wide text-neutral-500 uppercase">For owner</div>
+          <div className="text-xs font-medium text-neutral-500">For owner</div>
           <p className="whitespace-pre-wrap">{s.external_notes}</p>
         </div>
       )}
       {homework.length > 0 && (
         <div className="text-sm">
-          <div className="text-xs font-medium tracking-wide text-neutral-500 uppercase">Homework</div>
+          <div className="text-xs font-medium text-neutral-500">Homework</div>
           <ul>
             {homework.map((t) => (
               <li key={t.id} className={t.completed_at ? 'text-neutral-500 line-through' : ''}>
@@ -130,7 +130,7 @@ export function SessionCard({ session: s, showDog = false, hideHomework = false 
       )}
       {s.internal_notes && (
         <div className="rounded-md bg-neutral-100 p-2 text-sm">
-          <div className="text-xs font-medium tracking-wide text-neutral-500 uppercase">Internal</div>
+          <div className="text-xs font-medium text-neutral-500">Internal</div>
           <p className="whitespace-pre-wrap">{s.internal_notes}</p>
         </div>
       )}

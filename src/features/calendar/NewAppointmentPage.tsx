@@ -164,7 +164,7 @@ function AppointmentForm({ title, subtitle, submitLabel, pendingLabel, initial, 
     <section className="flex flex-col gap-4">
       <header>
         <BackLink fallback={HOME} fallbackLabel="Calendar" />
-        <h1 className="text-xl font-semibold">{title}</h1>
+        <h1 className="font-sans text-xl font-bold">{title}</h1>
         <p className="text-sm text-neutral-500">{subtitle}</p>
       </header>
       <form onSubmit={submit} className="flex flex-col gap-4">

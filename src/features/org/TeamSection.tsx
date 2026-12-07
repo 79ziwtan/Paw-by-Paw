@@ -40,7 +40,7 @@ export function TeamSection() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold">{active.length} active {active.length === 1 ? 'member' : 'members'}</h2>
+        <h2 className="text-xl font-bold">{active.length} active {active.length === 1 ? 'member' : 'members'}</h2>
         {(isOwner || canTeam) && (
           <Button onClick={() => setShowInvite(!showInvite)} className="text-sm">{showInvite ? 'Close' : isOwner ? '+ Invite' : '+ Invite trainer'}</Button>
         )}
@@ -72,7 +72,7 @@ export function TeamSection() {
 
       {removed.length > 0 && (
         <div>
-          <h2 className="mb-2 text-sm font-semibold text-neutral-500">Removed</h2>
+          <h2 className="mb-2 text-xl font-bold text-neutral-500">Removed</h2>
           <ul className="flex flex-col gap-2">
             {removed.map((t) => (
               <li key={t.id} className="flex items-center justify-between rounded-md bg-neutral-100 px-3 py-1 text-sm">

@@ -29,7 +29,7 @@ export function BusinessSection() {
       </Card>
 
       <div className="flex flex-col gap-3 border-t border-neutral-200 pt-5">
-        <h2 className="font-semibold">Locations</h2>
+        <h2 className="text-xl font-bold">Locations</h2>
         <LocationsSection />
       </div>
     </div>

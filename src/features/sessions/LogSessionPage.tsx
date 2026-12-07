@@ -141,8 +141,8 @@ export function LogSessionPage() {
         <p className="max-w-xs text-neutral-600">{dog?.name}'s log is on their card for the next lesson.</p>
         {nextStep.trim() && (
           <div className="rounded-2xl border border-gold-200 bg-gold-100 px-4 py-2.5">
-            <div className="text-[11px] font-bold tracking-[0.1em] text-gold-800 uppercase">Next step</div>
-            <div className="font-display text-lg font-bold">{nextStep.trim()}</div>
+            <div className="text-xs font-bold text-gold-800">Next step</div>
+            <div className="text-lg font-bold">{nextStep.trim()}</div>
           </div>
         )}
         <div className="mt-2 flex w-full max-w-xs flex-col gap-2.5">
@@ -168,7 +168,7 @@ export function LogSessionPage() {
         <div className="flex items-center gap-3">
           <DogPhoto name={dog?.name ?? null} photoPath={dog?.photo_path} />
           <div className="min-w-0">
-          <h1 className="truncate text-3xl font-bold">Log · {dog?.name ?? '…'}</h1>
+          <h1 className="font-sans truncate text-3xl font-bold">Log · {dog?.name ?? '…'}</h1>
           <p className="text-sm text-neutral-500">
             {when ? new Date(when).toLocaleString() : 'Just now'} ·{' '}
             {when === null ? (
@@ -313,7 +313,7 @@ export function LogSessionPage() {
       </Section>
 
       <details className="group rounded-2xl border border-neutral-200 bg-white p-4">
-        <summary className="flex cursor-pointer list-none items-center justify-between font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-bold [&::-webkit-details-marker]:hidden">
           <span>More <span className="font-sans text-sm font-normal text-neutral-500">· notes, homework, stage</span></span>
           <span aria-hidden className="text-neutral-400 transition-transform group-open:rotate-180">▾</span>
         </summary>
@@ -395,7 +395,7 @@ export function LogSessionPage() {
 export function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2.5 font-display text-lg font-bold">
+      <h2 className="mb-2.5 text-lg font-bold">
         {title} {hint && <span className="font-sans text-sm font-normal text-neutral-500">· {hint}</span>}
       </h2>
       {children}
@@ -475,7 +475,7 @@ export function MeasureInputs({ value, onChange }: { value: Measures; onChange: 
         const isCustom = custom.has(key)
         return (
           <div key={key}>
-            <div className="mb-1.5 text-[11px] font-bold tracking-[0.1em] text-neutral-500 uppercase">{field.label}</div>
+            <div className="mb-1.5 text-xs font-bold text-neutral-500">{field.label}</div>
             <div className="grid grid-cols-4 gap-1 sm:grid-cols-7">
               {PRESETS[key].map((p) => {
                 const on = !isCustom && m?.value === p.value && m.unit === p.unit
@@ -525,7 +525,7 @@ export function MeasureInputs({ value, onChange }: { value: Measures; onChange: 
         )
       })}
       <div>
-        <div className="mb-1.5 text-[11px] font-bold tracking-[0.1em] text-neutral-500 uppercase">
+        <div className="mb-1.5 text-xs font-bold text-neutral-500">
           Distraction <span className="font-medium tracking-normal normal-case">· 1 quiet room → 5 busy park</span>
         </div>
         <div className="flex gap-1">

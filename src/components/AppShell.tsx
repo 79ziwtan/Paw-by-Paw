@@ -3,7 +3,7 @@ import { useAuth } from '../features/auth/AuthProvider'
 import { ORG_PERMISSIONS, useCan } from '../features/auth/permissions'
 import { HOME } from '../lib/paths'
 import { supabase } from '../lib/supabase'
-import { CalendarIcon, ChatIcon, DogIcon, Logo, TeamIcon } from './ui'
+import { CalendarIcon, ChatIcon, DogIcon, TeamIcon, Wordmark } from './ui'
 
 const tabs = [
   { to: HOME, label: 'Calendar', end: true, Icon: CalendarIcon },
@@ -23,9 +23,8 @@ export function AppShell() {
     <div className={`mx-auto flex min-h-dvh w-full flex-col ${wide ? 'max-w-[1240px] sm:px-4' : 'max-w-3xl'}`}>
       <header className="sticky top-0 z-20 border-b border-neutral-200 bg-neutral-50/90 backdrop-blur">
         <div className="flex h-15 items-center justify-between px-4">
-          <Link to={HOME} className="flex items-center gap-2.5">
-            <Logo size={28} />
-            <span className="font-display text-xl font-bold">Waffle</span>
+          <Link to={HOME} className="flex items-center" aria-label="Waffle home">
+            <Wordmark height={34} />
           </Link>
           <span className="flex items-center gap-3 text-sm">
             <span className="hidden text-neutral-500 sm:inline">{staff?.display_name}</span>
@@ -44,7 +43,7 @@ export function AppShell() {
         <ul className="mx-auto flex max-w-3xl">
           {visible.map(({ to, label, end, Icon }) => (
             <li key={to} className="flex-1">
-              <NavLink to={to} end={end} className="group flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-neutral-500 aria-[current=page]:text-neutral-900">
+              <NavLink to={to} end={end} className="group flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-neutral-500 aria-[current=page]:text-neutral-900">
                 <span className="flex h-7 w-14 items-center justify-center rounded-full transition-colors group-aria-[current=page]:bg-gold-400">
                   <Icon className="size-5" />
                 </span>

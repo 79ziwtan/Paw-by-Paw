@@ -39,7 +39,7 @@ export function PlanEditorPage() {
     <section className="flex flex-col gap-4">
       <header>
         <BackLink fallback={`/dogs/${dogId}`} fallbackLabel={dog?.name ?? 'Dog'} />
-        <h1 className="text-2xl font-semibold">Training plan</h1>
+        <h1 className="font-sans text-2xl font-bold">Training plan</h1>
         {!empty && (
           <p className="text-sm text-neutral-500">
             {stages.filter((s) => s.status === 'complete').length} of {stages.length} stages complete

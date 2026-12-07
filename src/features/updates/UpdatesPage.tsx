@@ -14,8 +14,8 @@ export function UpdatesPage() {
   const [tab, setTab] = useState<'owner' | 'activity'>('owner')
 
   return (
-    <section className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold">Updates</h1>
+    <section className="text-roomy flex flex-col gap-5">
+      <h1 className="text-4xl font-bold">Updates</h1>
       {canSeeActivity && (
         <div role="tablist" className="flex rounded-md bg-neutral-100 p-1">
           {([['owner', 'Owner updates'], ['activity', 'Activity']] as const).map(([t, label]) => (
@@ -46,7 +46,7 @@ function OwnerUpdates() {
     <div className="flex flex-col gap-4">
       <UnsentSessions />
       <header>
-        <h2 className="font-semibold">Sent</h2>
+        <h2 className="text-2xl font-bold">Sent</h2>
         <p className="text-sm text-neutral-500">Newest first. A profile link shows all of that owner's dogs and lasts 14 days.</p>
       </header>
       {isPending && <WaffleLoader size={40} className="self-center py-6" />}
@@ -55,9 +55,9 @@ function OwnerUpdates() {
       <ul className="flex flex-col gap-2">
         {sent?.map((item) => (
           <li key={item.id}>
-            <Card className="flex items-center justify-between gap-3 p-3">
+            <Card className="flex items-center justify-between gap-3 p-4">
               <div className="min-w-0">
-                <Link to={`/households/${item.householdId}`} className="font-semibold hover:underline">{item.ownerName}</Link>
+                <Link to={`/households/${item.householdId}`} className="text-lg font-bold hover:underline">{item.ownerName}</Link>
                 <span className="ml-2 rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">
                   {item.kind === 'profile' ? 'Profile link' : 'Session update'}{item.dogName && ` · ${item.dogName}`}
                 </span>

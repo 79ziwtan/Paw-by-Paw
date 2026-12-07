@@ -31,7 +31,7 @@ export function TagsSection() {
       {mutationError && <p className="rounded-md bg-flag-soft p-3 text-sm text-flag">{mutationError.message}</p>}
 
       <div>
-        <h2 className="mb-2 font-semibold">Your tags</h2>
+        <h2 className="mb-2 text-xl font-bold">Your tags</h2>
         {data.custom.length === 0 && <p className="text-sm text-neutral-500">No custom tags yet.</p>}
         <ul className="flex flex-wrap gap-2">
           {data.custom.map((t) => (
@@ -67,7 +67,7 @@ export function TagsSection() {
       </div>
 
       <div>
-        <h2 className="mb-2 font-semibold">Built-in tags</h2>
+        <h2 className="mb-2 text-xl font-bold">Built-in tags</h2>
         <ul className="flex flex-wrap gap-2">
           {data.presets.map((t) => (
             <li key={t.id} className="rounded-full bg-neutral-100 px-3 py-2 text-sm text-neutral-600">{t.label}</li>

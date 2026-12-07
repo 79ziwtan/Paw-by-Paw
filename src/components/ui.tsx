@@ -54,9 +54,9 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
   return <div className={`rounded-2xl border border-neutral-200 bg-white p-4 ${className}`}>{children}</div>
 }
 
-/** Small uppercase label (e.g. "PLAN · FOUNDATIONS 2"). */
+/** Small bold label (e.g. "Plan · Foundations 2"). */
 export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`text-[11px] font-bold tracking-[0.1em] text-neutral-500 uppercase ${className}`}>{children}</div>
+  return <div className={`text-xs font-bold text-neutral-500 ${className}`}>{children}</div>
 }
 
 /**
@@ -181,14 +181,14 @@ export function MeasureTile({ value, label }: { value: string; label: string }) 
   )
 }
 
-/** Waffle brand mark. */
-export function Logo({ size = 28 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-      <rect width="32" height="32" rx="8" fill="#f0b12e" />
-      <path d="M11 3v26M21 3v26M3 11h26M3 21h26" stroke="#b9760c" strokeWidth="2.4" />
-    </svg>
-  )
+/** Waffle icon (the bitten waffle from the logo, public/waffle-icon.png). Decorative: pair it with a name. */
+export function Logo({ size = 28, className = '' }: { size?: number; className?: string }) {
+  return <img src="/waffle-icon.png" width={size} height={size} alt="" aria-hidden className={`shrink-0 ${className}`} />
+}
+
+/** Full Waffle logo: icon + wordmark (public/waffle-logo.png, 3.45:1). */
+export function Wordmark({ height = 32, className = '' }: { height?: number; className?: string }) {
+  return <img src="/waffle-logo.png" height={height} width={Math.round(height * 3.45)} alt="Waffle" className={`shrink-0 ${className}`} style={{ height, width: 'auto' }} />
 }
 
 /**

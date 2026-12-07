@@ -32,7 +32,7 @@ export function LoginPage() {
       <div aria-hidden className="waffle-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_50%_30%,#000_0%,transparent_70%)]" />
       <div className="relative w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
-          <Logo size={52} />
+          <Logo size={72} />
           <h1 className="text-4xl font-bold">Train with Waffle</h1>
           <p className="text-neutral-600">{mode === 'signIn' ? 'Sign in to see today’s dogs.' : 'Create your trainer account.'}</p>
         </div>
